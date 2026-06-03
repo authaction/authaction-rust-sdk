@@ -1,22 +1,25 @@
 [package]
-name = "authaction-rust-sdk"
-version = "0.1.0"
-edition = "2024"
-description = "AuthAction backend SDK — verify JWT access tokens on protected API routes"
-repository = "https://github.com/authaction/authaction-rust-sdk"
-license = "MIT"
-
-[lib]
 name = "authaction"
+version = "0.1.0"
+edition = "2021"
+description = "AuthAction JWT verification SDK for Rust — Actix-web and Axum"
+license = "MIT"
+repository = "https://github.com/authaction/authaction-rust-sdk"
 
 [dependencies]
 jsonwebtoken = "9"
-reqwest = { version = "0.12", features = ["json"] }
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
-tokio = { version = "1", features = ["sync"] }
-thiserror = "2"
+reqwest      = { version = "0.12", features = ["json"] }
+serde        = { version = "1", features = ["derive"] }
+serde_json   = "1"
+tokio        = { version = "1", features = ["full"] }
+thiserror    = "1"
+
+# Actix-web extractor (optional)
+actix-web = { version = "4", optional = true }
+
+[features]
+actix = ["dep:actix-web"]
 
 [dev-dependencies]
-tokio = { version = "1", features = ["full"] }
-wiremock = "0.6"
+httpmock = "0.7"
+tokio    = { version = "1", features = ["full"] }
