@@ -24,7 +24,7 @@
 //! }
 //! ```
 
-use std::future::{ready, Future, Ready};
+use std::future::Future;
 use std::pin::Pin;
 
 use actix_web::{dev::Payload, error, web, FromRequest, HttpRequest};
