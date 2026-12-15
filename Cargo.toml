@@ -1,6 +1,6 @@
 [package]
 name = "authaction"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "AuthAction JWT verification SDK for Rust — Actix-web and Axum"
 license = "MIT"
@@ -13,12 +13,22 @@ serde        = { version = "1", features = ["derive"] }
 serde_json   = "1"
 tokio        = { version = "1", features = ["full"] }
 thiserror    = "1"
+regex        = "1"
+
+# Login bridge (optional)
+rsa     = { version = "0.9", optional = true, features = ["pem"] }
+aes-gcm = { version = "0.10", optional = true }
+hkdf    = { version = "0.12", optional = true }
+sha2    = { version = "0.10", optional = true }
+base64  = { version = "0.22", optional = true }
+rand    = { version = "0.8", optional = true }
 
 # Actix-web extractor (optional)
 actix-web = { version = "4", optional = true }
 
 [features]
 actix = ["dep:actix-web"]
+login-bridge = ["dep:rsa", "dep:aes-gcm", "dep:hkdf", "dep:sha2", "dep:base64", "dep:rand"]
 
 [dev-dependencies]
 httpmock = "0.7"

@@ -17,7 +17,11 @@
 //! ```
 
 pub mod error;
+pub mod hosted_mcp;
 pub mod verifier;
+
+#[cfg(feature = "login-bridge")]
+pub mod login_bridge;
 
 #[cfg(feature = "actix")]
 pub mod actix;
