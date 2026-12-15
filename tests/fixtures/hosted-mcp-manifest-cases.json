@@ -1,0 +1,1969 @@
+{
+  "generatedBy": "@authaction/node-sdk buildManifest",
+  "tools": [
+    {
+      "name": "get derives path params",
+      "definition": {
+        "name": "getOrder",
+        "method": "get",
+        "path": "/orders/{id}"
+      },
+      "expected": {
+        "name": "getOrder",
+        "method": "GET",
+        "path": "/orders/{id}",
+        "input": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "name": "colon params become braces",
+      "definition": {
+        "name": "getItem",
+        "method": "GET",
+        "path": "/orders/:orderId/items/:itemId"
+      },
+      "expected": {
+        "name": "getItem",
+        "method": "GET",
+        "path": "/orders/{orderId}/items/{itemId}",
+        "input": {
+          "type": "object",
+          "properties": {
+            "orderId": {
+              "type": "string"
+            },
+            "itemId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "orderId",
+            "itemId"
+          ]
+        }
+      }
+    },
+    {
+      "name": "no params",
+      "definition": {
+        "name": "listOrders",
+        "method": "GET",
+        "path": "/orders",
+        "description": "List orders"
+      },
+      "expected": {
+        "name": "listOrders",
+        "method": "GET",
+        "path": "/orders",
+        "input": {
+          "type": "object",
+          "properties": {}
+        },
+        "description": "List orders"
+      }
+    },
+    {
+      "name": "trailing slash kept",
+      "definition": {
+        "name": "list",
+        "method": "GET",
+        "path": "/orders/"
+      },
+      "expected": {
+        "name": "list",
+        "method": "GET",
+        "path": "/orders/",
+        "input": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    {
+      "name": "missing leading slash added",
+      "definition": {
+        "name": "list",
+        "method": "GET",
+        "path": "orders"
+      },
+      "expected": {
+        "name": "list",
+        "method": "GET",
+        "path": "/orders",
+        "input": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    {
+      "name": "root path",
+      "definition": {
+        "name": "root",
+        "method": "GET",
+        "path": "/"
+      },
+      "expected": {
+        "name": "root",
+        "method": "GET",
+        "path": "/",
+        "input": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    {
+      "name": "all options",
+      "definition": {
+        "name": "createOrder",
+        "method": "post",
+        "path": "/orders",
+        "description": "Create",
+        "readOnly": false,
+        "enabled": true,
+        "hideResponseFields": [
+          "secret",
+          "internal.id"
+        ],
+        "input": {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "string"
+            },
+            "qty": {
+              "type": "integer"
+            },
+            "dry": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "item"
+          ]
+        },
+        "in": {
+          "dry": "query"
+        }
+      },
+      "expected": {
+        "name": "createOrder",
+        "method": "POST",
+        "path": "/orders",
+        "input": {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "string"
+            },
+            "qty": {
+              "type": "integer"
+            },
+            "dry": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "item"
+          ]
+        },
+        "description": "Create",
+        "in": {
+          "dry": "query"
+        },
+        "readOnly": false,
+        "enabled": true,
+        "hideResponseFields": [
+          "secret",
+          "internal.id"
+        ]
+      }
+    },
+    {
+      "name": "explicit input keeps path params",
+      "definition": {
+        "name": "updateOrder",
+        "method": "PATCH",
+        "path": "/orders/{id}",
+        "input": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      "expected": {
+        "name": "updateOrder",
+        "method": "PATCH",
+        "path": "/orders/{id}",
+        "input": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "name": "disabled tool",
+      "definition": {
+        "name": "deleteOrder",
+        "method": "DELETE",
+        "path": "/orders/{id}",
+        "enabled": false
+      },
+      "expected": {
+        "name": "deleteOrder",
+        "method": "DELETE",
+        "path": "/orders/{id}",
+        "input": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "enabled": false
+      }
+    },
+    {
+      "name": "percent-encoded path",
+      "definition": {
+        "name": "enc",
+        "method": "GET",
+        "path": "/a%20b"
+      },
+      "expected": {
+        "name": "enc",
+        "method": "GET",
+        "path": "/a%20b",
+        "input": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    {
+      "name": "error: no name",
+      "definition": {
+        "method": "GET",
+        "path": "/x"
+      },
+      "error": "name is required"
+    },
+    {
+      "name": "error: bad name",
+      "definition": {
+        "name": "bad name",
+        "method": "GET",
+        "path": "/x"
+      },
+      "error": "name must be 1 to 64"
+    },
+    {
+      "name": "error: name too long",
+      "definition": {
+        "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+        "method": "GET",
+        "path": "/x"
+      },
+      "error": "name must be 1 to 64"
+    },
+    {
+      "name": "error: bad method",
+      "definition": {
+        "name": "t",
+        "method": "OPTIONS",
+        "path": "/x"
+      },
+      "error": "is not supported"
+    },
+    {
+      "name": "error: empty path",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": ""
+      },
+      "error": "non-empty string"
+    },
+    {
+      "name": "error: optional param",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": "/x/:id?"
+      },
+      "error": "optional parameter"
+    },
+    {
+      "name": "error: wildcard",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": "/x/*"
+      },
+      "error": "wildcard"
+    },
+    {
+      "name": "error: dot segment",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": "/x/../y"
+      },
+      "error": "\".\" or \"..\""
+    },
+    {
+      "name": "error: repeated param",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": "/x/{id}/y/{id}"
+      },
+      "error": "more than once"
+    },
+    {
+      "name": "error: bad path chars",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": "/x y"
+      },
+      "error": "must start with \"/\""
+    },
+    {
+      "name": "error: description too long",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": "/x",
+        "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "error": "longer than 1024"
+    },
+    {
+      "name": "error: input not object type",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": "/x",
+        "input": {
+          "type": "string"
+        }
+      },
+      "error": "type \"object\""
+    },
+    {
+      "name": "error: input missing path param",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": "/x/{id}",
+        "input": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "error": "missing from input.properties"
+    },
+    {
+      "name": "error: bad property name",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": "/x",
+        "input": {
+          "type": "object",
+          "properties": {
+            "1bad": {}
+          }
+        }
+      },
+      "error": "input property \"1bad\""
+    },
+    {
+      "name": "error: too many properties",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": "/x",
+        "input": {
+          "type": "object",
+          "properties": {
+            "p0": {
+              "type": "string"
+            },
+            "p1": {
+              "type": "string"
+            },
+            "p2": {
+              "type": "string"
+            },
+            "p3": {
+              "type": "string"
+            },
+            "p4": {
+              "type": "string"
+            },
+            "p5": {
+              "type": "string"
+            },
+            "p6": {
+              "type": "string"
+            },
+            "p7": {
+              "type": "string"
+            },
+            "p8": {
+              "type": "string"
+            },
+            "p9": {
+              "type": "string"
+            },
+            "p10": {
+              "type": "string"
+            },
+            "p11": {
+              "type": "string"
+            },
+            "p12": {
+              "type": "string"
+            },
+            "p13": {
+              "type": "string"
+            },
+            "p14": {
+              "type": "string"
+            },
+            "p15": {
+              "type": "string"
+            },
+            "p16": {
+              "type": "string"
+            },
+            "p17": {
+              "type": "string"
+            },
+            "p18": {
+              "type": "string"
+            },
+            "p19": {
+              "type": "string"
+            },
+            "p20": {
+              "type": "string"
+            },
+            "p21": {
+              "type": "string"
+            },
+            "p22": {
+              "type": "string"
+            },
+            "p23": {
+              "type": "string"
+            },
+            "p24": {
+              "type": "string"
+            },
+            "p25": {
+              "type": "string"
+            },
+            "p26": {
+              "type": "string"
+            },
+            "p27": {
+              "type": "string"
+            },
+            "p28": {
+              "type": "string"
+            },
+            "p29": {
+              "type": "string"
+            },
+            "p30": {
+              "type": "string"
+            },
+            "p31": {
+              "type": "string"
+            },
+            "p32": {
+              "type": "string"
+            },
+            "p33": {
+              "type": "string"
+            },
+            "p34": {
+              "type": "string"
+            },
+            "p35": {
+              "type": "string"
+            },
+            "p36": {
+              "type": "string"
+            },
+            "p37": {
+              "type": "string"
+            },
+            "p38": {
+              "type": "string"
+            },
+            "p39": {
+              "type": "string"
+            },
+            "p40": {
+              "type": "string"
+            },
+            "p41": {
+              "type": "string"
+            },
+            "p42": {
+              "type": "string"
+            },
+            "p43": {
+              "type": "string"
+            },
+            "p44": {
+              "type": "string"
+            },
+            "p45": {
+              "type": "string"
+            },
+            "p46": {
+              "type": "string"
+            },
+            "p47": {
+              "type": "string"
+            },
+            "p48": {
+              "type": "string"
+            },
+            "p49": {
+              "type": "string"
+            },
+            "p50": {
+              "type": "string"
+            },
+            "p51": {
+              "type": "string"
+            },
+            "p52": {
+              "type": "string"
+            },
+            "p53": {
+              "type": "string"
+            },
+            "p54": {
+              "type": "string"
+            },
+            "p55": {
+              "type": "string"
+            },
+            "p56": {
+              "type": "string"
+            },
+            "p57": {
+              "type": "string"
+            },
+            "p58": {
+              "type": "string"
+            },
+            "p59": {
+              "type": "string"
+            },
+            "p60": {
+              "type": "string"
+            },
+            "p61": {
+              "type": "string"
+            },
+            "p62": {
+              "type": "string"
+            },
+            "p63": {
+              "type": "string"
+            },
+            "p64": {
+              "type": "string"
+            },
+            "p65": {
+              "type": "string"
+            },
+            "p66": {
+              "type": "string"
+            },
+            "p67": {
+              "type": "string"
+            },
+            "p68": {
+              "type": "string"
+            },
+            "p69": {
+              "type": "string"
+            },
+            "p70": {
+              "type": "string"
+            },
+            "p71": {
+              "type": "string"
+            },
+            "p72": {
+              "type": "string"
+            },
+            "p73": {
+              "type": "string"
+            },
+            "p74": {
+              "type": "string"
+            },
+            "p75": {
+              "type": "string"
+            },
+            "p76": {
+              "type": "string"
+            },
+            "p77": {
+              "type": "string"
+            },
+            "p78": {
+              "type": "string"
+            },
+            "p79": {
+              "type": "string"
+            },
+            "p80": {
+              "type": "string"
+            },
+            "p81": {
+              "type": "string"
+            },
+            "p82": {
+              "type": "string"
+            },
+            "p83": {
+              "type": "string"
+            },
+            "p84": {
+              "type": "string"
+            },
+            "p85": {
+              "type": "string"
+            },
+            "p86": {
+              "type": "string"
+            },
+            "p87": {
+              "type": "string"
+            },
+            "p88": {
+              "type": "string"
+            },
+            "p89": {
+              "type": "string"
+            },
+            "p90": {
+              "type": "string"
+            },
+            "p91": {
+              "type": "string"
+            },
+            "p92": {
+              "type": "string"
+            },
+            "p93": {
+              "type": "string"
+            },
+            "p94": {
+              "type": "string"
+            },
+            "p95": {
+              "type": "string"
+            },
+            "p96": {
+              "type": "string"
+            },
+            "p97": {
+              "type": "string"
+            },
+            "p98": {
+              "type": "string"
+            },
+            "p99": {
+              "type": "string"
+            },
+            "p100": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "error": "at most 100"
+    },
+    {
+      "name": "error: required not strings",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": "/x",
+        "input": {
+          "type": "object",
+          "properties": {
+            "a": {}
+          },
+          "required": [
+            1
+          ]
+        }
+      },
+      "error": "input.required"
+    },
+    {
+      "name": "error: in bad location",
+      "definition": {
+        "name": "t",
+        "method": "POST",
+        "path": "/x",
+        "input": {
+          "type": "object",
+          "properties": {
+            "a": {}
+          }
+        },
+        "in": {
+          "a": "header"
+        }
+      },
+      "error": "must be \"query\" or \"body\""
+    },
+    {
+      "name": "error: in unknown property",
+      "definition": {
+        "name": "t",
+        "method": "POST",
+        "path": "/x",
+        "input": {
+          "type": "object",
+          "properties": {
+            "a": {}
+          }
+        },
+        "in": {
+          "b": "query"
+        }
+      },
+      "error": "is not an input property"
+    },
+    {
+      "name": "error: in path param",
+      "definition": {
+        "name": "t",
+        "method": "POST",
+        "path": "/x/{id}",
+        "input": {
+          "type": "object",
+          "properties": {
+            "id": {}
+          }
+        },
+        "in": {
+          "id": "query"
+        }
+      },
+      "error": "is a path parameter"
+    },
+    {
+      "name": "error: GET body input",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": "/x",
+        "input": {
+          "type": "object",
+          "properties": {
+            "a": {}
+          }
+        },
+        "in": {
+          "a": "body"
+        }
+      },
+      "error": "cannot send \"a\" in the body"
+    },
+    {
+      "name": "error: hidden fields not strings",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": "/x",
+        "hideResponseFields": [
+          ""
+        ]
+      },
+      "error": "hideResponseFields must be"
+    },
+    {
+      "name": "error: too many hidden fields",
+      "definition": {
+        "name": "t",
+        "method": "GET",
+        "path": "/x",
+        "hideResponseFields": [
+          "f0",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "f7",
+          "f8",
+          "f9",
+          "f10",
+          "f11",
+          "f12",
+          "f13",
+          "f14",
+          "f15",
+          "f16",
+          "f17",
+          "f18",
+          "f19",
+          "f20",
+          "f21",
+          "f22",
+          "f23",
+          "f24",
+          "f25",
+          "f26",
+          "f27",
+          "f28",
+          "f29",
+          "f30",
+          "f31",
+          "f32",
+          "f33",
+          "f34",
+          "f35",
+          "f36",
+          "f37",
+          "f38",
+          "f39",
+          "f40",
+          "f41",
+          "f42",
+          "f43",
+          "f44",
+          "f45",
+          "f46",
+          "f47",
+          "f48",
+          "f49",
+          "f50"
+        ]
+      },
+      "error": "at most 50"
+    }
+  ],
+  "manifests": [
+    {
+      "name": "error: duplicate names",
+      "definitions": [
+        {
+          "name": "a",
+          "method": "GET",
+          "path": "/a"
+        },
+        {
+          "name": "a",
+          "method": "GET",
+          "path": "/b"
+        }
+      ],
+      "error": "more than one tool"
+    },
+    {
+      "name": "error: more than 200 tools",
+      "definitions": [
+        {
+          "name": "t0",
+          "method": "GET",
+          "path": "/t0"
+        },
+        {
+          "name": "t1",
+          "method": "GET",
+          "path": "/t1"
+        },
+        {
+          "name": "t2",
+          "method": "GET",
+          "path": "/t2"
+        },
+        {
+          "name": "t3",
+          "method": "GET",
+          "path": "/t3"
+        },
+        {
+          "name": "t4",
+          "method": "GET",
+          "path": "/t4"
+        },
+        {
+          "name": "t5",
+          "method": "GET",
+          "path": "/t5"
+        },
+        {
+          "name": "t6",
+          "method": "GET",
+          "path": "/t6"
+        },
+        {
+          "name": "t7",
+          "method": "GET",
+          "path": "/t7"
+        },
+        {
+          "name": "t8",
+          "method": "GET",
+          "path": "/t8"
+        },
+        {
+          "name": "t9",
+          "method": "GET",
+          "path": "/t9"
+        },
+        {
+          "name": "t10",
+          "method": "GET",
+          "path": "/t10"
+        },
+        {
+          "name": "t11",
+          "method": "GET",
+          "path": "/t11"
+        },
+        {
+          "name": "t12",
+          "method": "GET",
+          "path": "/t12"
+        },
+        {
+          "name": "t13",
+          "method": "GET",
+          "path": "/t13"
+        },
+        {
+          "name": "t14",
+          "method": "GET",
+          "path": "/t14"
+        },
+        {
+          "name": "t15",
+          "method": "GET",
+          "path": "/t15"
+        },
+        {
+          "name": "t16",
+          "method": "GET",
+          "path": "/t16"
+        },
+        {
+          "name": "t17",
+          "method": "GET",
+          "path": "/t17"
+        },
+        {
+          "name": "t18",
+          "method": "GET",
+          "path": "/t18"
+        },
+        {
+          "name": "t19",
+          "method": "GET",
+          "path": "/t19"
+        },
+        {
+          "name": "t20",
+          "method": "GET",
+          "path": "/t20"
+        },
+        {
+          "name": "t21",
+          "method": "GET",
+          "path": "/t21"
+        },
+        {
+          "name": "t22",
+          "method": "GET",
+          "path": "/t22"
+        },
+        {
+          "name": "t23",
+          "method": "GET",
+          "path": "/t23"
+        },
+        {
+          "name": "t24",
+          "method": "GET",
+          "path": "/t24"
+        },
+        {
+          "name": "t25",
+          "method": "GET",
+          "path": "/t25"
+        },
+        {
+          "name": "t26",
+          "method": "GET",
+          "path": "/t26"
+        },
+        {
+          "name": "t27",
+          "method": "GET",
+          "path": "/t27"
+        },
+        {
+          "name": "t28",
+          "method": "GET",
+          "path": "/t28"
+        },
+        {
+          "name": "t29",
+          "method": "GET",
+          "path": "/t29"
+        },
+        {
+          "name": "t30",
+          "method": "GET",
+          "path": "/t30"
+        },
+        {
+          "name": "t31",
+          "method": "GET",
+          "path": "/t31"
+        },
+        {
+          "name": "t32",
+          "method": "GET",
+          "path": "/t32"
+        },
+        {
+          "name": "t33",
+          "method": "GET",
+          "path": "/t33"
+        },
+        {
+          "name": "t34",
+          "method": "GET",
+          "path": "/t34"
+        },
+        {
+          "name": "t35",
+          "method": "GET",
+          "path": "/t35"
+        },
+        {
+          "name": "t36",
+          "method": "GET",
+          "path": "/t36"
+        },
+        {
+          "name": "t37",
+          "method": "GET",
+          "path": "/t37"
+        },
+        {
+          "name": "t38",
+          "method": "GET",
+          "path": "/t38"
+        },
+        {
+          "name": "t39",
+          "method": "GET",
+          "path": "/t39"
+        },
+        {
+          "name": "t40",
+          "method": "GET",
+          "path": "/t40"
+        },
+        {
+          "name": "t41",
+          "method": "GET",
+          "path": "/t41"
+        },
+        {
+          "name": "t42",
+          "method": "GET",
+          "path": "/t42"
+        },
+        {
+          "name": "t43",
+          "method": "GET",
+          "path": "/t43"
+        },
+        {
+          "name": "t44",
+          "method": "GET",
+          "path": "/t44"
+        },
+        {
+          "name": "t45",
+          "method": "GET",
+          "path": "/t45"
+        },
+        {
+          "name": "t46",
+          "method": "GET",
+          "path": "/t46"
+        },
+        {
+          "name": "t47",
+          "method": "GET",
+          "path": "/t47"
+        },
+        {
+          "name": "t48",
+          "method": "GET",
+          "path": "/t48"
+        },
+        {
+          "name": "t49",
+          "method": "GET",
+          "path": "/t49"
+        },
+        {
+          "name": "t50",
+          "method": "GET",
+          "path": "/t50"
+        },
+        {
+          "name": "t51",
+          "method": "GET",
+          "path": "/t51"
+        },
+        {
+          "name": "t52",
+          "method": "GET",
+          "path": "/t52"
+        },
+        {
+          "name": "t53",
+          "method": "GET",
+          "path": "/t53"
+        },
+        {
+          "name": "t54",
+          "method": "GET",
+          "path": "/t54"
+        },
+        {
+          "name": "t55",
+          "method": "GET",
+          "path": "/t55"
+        },
+        {
+          "name": "t56",
+          "method": "GET",
+          "path": "/t56"
+        },
+        {
+          "name": "t57",
+          "method": "GET",
+          "path": "/t57"
+        },
+        {
+          "name": "t58",
+          "method": "GET",
+          "path": "/t58"
+        },
+        {
+          "name": "t59",
+          "method": "GET",
+          "path": "/t59"
+        },
+        {
+          "name": "t60",
+          "method": "GET",
+          "path": "/t60"
+        },
+        {
+          "name": "t61",
+          "method": "GET",
+          "path": "/t61"
+        },
+        {
+          "name": "t62",
+          "method": "GET",
+          "path": "/t62"
+        },
+        {
+          "name": "t63",
+          "method": "GET",
+          "path": "/t63"
+        },
+        {
+          "name": "t64",
+          "method": "GET",
+          "path": "/t64"
+        },
+        {
+          "name": "t65",
+          "method": "GET",
+          "path": "/t65"
+        },
+        {
+          "name": "t66",
+          "method": "GET",
+          "path": "/t66"
+        },
+        {
+          "name": "t67",
+          "method": "GET",
+          "path": "/t67"
+        },
+        {
+          "name": "t68",
+          "method": "GET",
+          "path": "/t68"
+        },
+        {
+          "name": "t69",
+          "method": "GET",
+          "path": "/t69"
+        },
+        {
+          "name": "t70",
+          "method": "GET",
+          "path": "/t70"
+        },
+        {
+          "name": "t71",
+          "method": "GET",
+          "path": "/t71"
+        },
+        {
+          "name": "t72",
+          "method": "GET",
+          "path": "/t72"
+        },
+        {
+          "name": "t73",
+          "method": "GET",
+          "path": "/t73"
+        },
+        {
+          "name": "t74",
+          "method": "GET",
+          "path": "/t74"
+        },
+        {
+          "name": "t75",
+          "method": "GET",
+          "path": "/t75"
+        },
+        {
+          "name": "t76",
+          "method": "GET",
+          "path": "/t76"
+        },
+        {
+          "name": "t77",
+          "method": "GET",
+          "path": "/t77"
+        },
+        {
+          "name": "t78",
+          "method": "GET",
+          "path": "/t78"
+        },
+        {
+          "name": "t79",
+          "method": "GET",
+          "path": "/t79"
+        },
+        {
+          "name": "t80",
+          "method": "GET",
+          "path": "/t80"
+        },
+        {
+          "name": "t81",
+          "method": "GET",
+          "path": "/t81"
+        },
+        {
+          "name": "t82",
+          "method": "GET",
+          "path": "/t82"
+        },
+        {
+          "name": "t83",
+          "method": "GET",
+          "path": "/t83"
+        },
+        {
+          "name": "t84",
+          "method": "GET",
+          "path": "/t84"
+        },
+        {
+          "name": "t85",
+          "method": "GET",
+          "path": "/t85"
+        },
+        {
+          "name": "t86",
+          "method": "GET",
+          "path": "/t86"
+        },
+        {
+          "name": "t87",
+          "method": "GET",
+          "path": "/t87"
+        },
+        {
+          "name": "t88",
+          "method": "GET",
+          "path": "/t88"
+        },
+        {
+          "name": "t89",
+          "method": "GET",
+          "path": "/t89"
+        },
+        {
+          "name": "t90",
+          "method": "GET",
+          "path": "/t90"
+        },
+        {
+          "name": "t91",
+          "method": "GET",
+          "path": "/t91"
+        },
+        {
+          "name": "t92",
+          "method": "GET",
+          "path": "/t92"
+        },
+        {
+          "name": "t93",
+          "method": "GET",
+          "path": "/t93"
+        },
+        {
+          "name": "t94",
+          "method": "GET",
+          "path": "/t94"
+        },
+        {
+          "name": "t95",
+          "method": "GET",
+          "path": "/t95"
+        },
+        {
+          "name": "t96",
+          "method": "GET",
+          "path": "/t96"
+        },
+        {
+          "name": "t97",
+          "method": "GET",
+          "path": "/t97"
+        },
+        {
+          "name": "t98",
+          "method": "GET",
+          "path": "/t98"
+        },
+        {
+          "name": "t99",
+          "method": "GET",
+          "path": "/t99"
+        },
+        {
+          "name": "t100",
+          "method": "GET",
+          "path": "/t100"
+        },
+        {
+          "name": "t101",
+          "method": "GET",
+          "path": "/t101"
+        },
+        {
+          "name": "t102",
+          "method": "GET",
+          "path": "/t102"
+        },
+        {
+          "name": "t103",
+          "method": "GET",
+          "path": "/t103"
+        },
+        {
+          "name": "t104",
+          "method": "GET",
+          "path": "/t104"
+        },
+        {
+          "name": "t105",
+          "method": "GET",
+          "path": "/t105"
+        },
+        {
+          "name": "t106",
+          "method": "GET",
+          "path": "/t106"
+        },
+        {
+          "name": "t107",
+          "method": "GET",
+          "path": "/t107"
+        },
+        {
+          "name": "t108",
+          "method": "GET",
+          "path": "/t108"
+        },
+        {
+          "name": "t109",
+          "method": "GET",
+          "path": "/t109"
+        },
+        {
+          "name": "t110",
+          "method": "GET",
+          "path": "/t110"
+        },
+        {
+          "name": "t111",
+          "method": "GET",
+          "path": "/t111"
+        },
+        {
+          "name": "t112",
+          "method": "GET",
+          "path": "/t112"
+        },
+        {
+          "name": "t113",
+          "method": "GET",
+          "path": "/t113"
+        },
+        {
+          "name": "t114",
+          "method": "GET",
+          "path": "/t114"
+        },
+        {
+          "name": "t115",
+          "method": "GET",
+          "path": "/t115"
+        },
+        {
+          "name": "t116",
+          "method": "GET",
+          "path": "/t116"
+        },
+        {
+          "name": "t117",
+          "method": "GET",
+          "path": "/t117"
+        },
+        {
+          "name": "t118",
+          "method": "GET",
+          "path": "/t118"
+        },
+        {
+          "name": "t119",
+          "method": "GET",
+          "path": "/t119"
+        },
+        {
+          "name": "t120",
+          "method": "GET",
+          "path": "/t120"
+        },
+        {
+          "name": "t121",
+          "method": "GET",
+          "path": "/t121"
+        },
+        {
+          "name": "t122",
+          "method": "GET",
+          "path": "/t122"
+        },
+        {
+          "name": "t123",
+          "method": "GET",
+          "path": "/t123"
+        },
+        {
+          "name": "t124",
+          "method": "GET",
+          "path": "/t124"
+        },
+        {
+          "name": "t125",
+          "method": "GET",
+          "path": "/t125"
+        },
+        {
+          "name": "t126",
+          "method": "GET",
+          "path": "/t126"
+        },
+        {
+          "name": "t127",
+          "method": "GET",
+          "path": "/t127"
+        },
+        {
+          "name": "t128",
+          "method": "GET",
+          "path": "/t128"
+        },
+        {
+          "name": "t129",
+          "method": "GET",
+          "path": "/t129"
+        },
+        {
+          "name": "t130",
+          "method": "GET",
+          "path": "/t130"
+        },
+        {
+          "name": "t131",
+          "method": "GET",
+          "path": "/t131"
+        },
+        {
+          "name": "t132",
+          "method": "GET",
+          "path": "/t132"
+        },
+        {
+          "name": "t133",
+          "method": "GET",
+          "path": "/t133"
+        },
+        {
+          "name": "t134",
+          "method": "GET",
+          "path": "/t134"
+        },
+        {
+          "name": "t135",
+          "method": "GET",
+          "path": "/t135"
+        },
+        {
+          "name": "t136",
+          "method": "GET",
+          "path": "/t136"
+        },
+        {
+          "name": "t137",
+          "method": "GET",
+          "path": "/t137"
+        },
+        {
+          "name": "t138",
+          "method": "GET",
+          "path": "/t138"
+        },
+        {
+          "name": "t139",
+          "method": "GET",
+          "path": "/t139"
+        },
+        {
+          "name": "t140",
+          "method": "GET",
+          "path": "/t140"
+        },
+        {
+          "name": "t141",
+          "method": "GET",
+          "path": "/t141"
+        },
+        {
+          "name": "t142",
+          "method": "GET",
+          "path": "/t142"
+        },
+        {
+          "name": "t143",
+          "method": "GET",
+          "path": "/t143"
+        },
+        {
+          "name": "t144",
+          "method": "GET",
+          "path": "/t144"
+        },
+        {
+          "name": "t145",
+          "method": "GET",
+          "path": "/t145"
+        },
+        {
+          "name": "t146",
+          "method": "GET",
+          "path": "/t146"
+        },
+        {
+          "name": "t147",
+          "method": "GET",
+          "path": "/t147"
+        },
+        {
+          "name": "t148",
+          "method": "GET",
+          "path": "/t148"
+        },
+        {
+          "name": "t149",
+          "method": "GET",
+          "path": "/t149"
+        },
+        {
+          "name": "t150",
+          "method": "GET",
+          "path": "/t150"
+        },
+        {
+          "name": "t151",
+          "method": "GET",
+          "path": "/t151"
+        },
+        {
+          "name": "t152",
+          "method": "GET",
+          "path": "/t152"
+        },
+        {
+          "name": "t153",
+          "method": "GET",
+          "path": "/t153"
+        },
+        {
+          "name": "t154",
+          "method": "GET",
+          "path": "/t154"
+        },
+        {
+          "name": "t155",
+          "method": "GET",
+          "path": "/t155"
+        },
+        {
+          "name": "t156",
+          "method": "GET",
+          "path": "/t156"
+        },
+        {
+          "name": "t157",
+          "method": "GET",
+          "path": "/t157"
+        },
+        {
+          "name": "t158",
+          "method": "GET",
+          "path": "/t158"
+        },
+        {
+          "name": "t159",
+          "method": "GET",
+          "path": "/t159"
+        },
+        {
+          "name": "t160",
+          "method": "GET",
+          "path": "/t160"
+        },
+        {
+          "name": "t161",
+          "method": "GET",
+          "path": "/t161"
+        },
+        {
+          "name": "t162",
+          "method": "GET",
+          "path": "/t162"
+        },
+        {
+          "name": "t163",
+          "method": "GET",
+          "path": "/t163"
+        },
+        {
+          "name": "t164",
+          "method": "GET",
+          "path": "/t164"
+        },
+        {
+          "name": "t165",
+          "method": "GET",
+          "path": "/t165"
+        },
+        {
+          "name": "t166",
+          "method": "GET",
+          "path": "/t166"
+        },
+        {
+          "name": "t167",
+          "method": "GET",
+          "path": "/t167"
+        },
+        {
+          "name": "t168",
+          "method": "GET",
+          "path": "/t168"
+        },
+        {
+          "name": "t169",
+          "method": "GET",
+          "path": "/t169"
+        },
+        {
+          "name": "t170",
+          "method": "GET",
+          "path": "/t170"
+        },
+        {
+          "name": "t171",
+          "method": "GET",
+          "path": "/t171"
+        },
+        {
+          "name": "t172",
+          "method": "GET",
+          "path": "/t172"
+        },
+        {
+          "name": "t173",
+          "method": "GET",
+          "path": "/t173"
+        },
+        {
+          "name": "t174",
+          "method": "GET",
+          "path": "/t174"
+        },
+        {
+          "name": "t175",
+          "method": "GET",
+          "path": "/t175"
+        },
+        {
+          "name": "t176",
+          "method": "GET",
+          "path": "/t176"
+        },
+        {
+          "name": "t177",
+          "method": "GET",
+          "path": "/t177"
+        },
+        {
+          "name": "t178",
+          "method": "GET",
+          "path": "/t178"
+        },
+        {
+          "name": "t179",
+          "method": "GET",
+          "path": "/t179"
+        },
+        {
+          "name": "t180",
+          "method": "GET",
+          "path": "/t180"
+        },
+        {
+          "name": "t181",
+          "method": "GET",
+          "path": "/t181"
+        },
+        {
+          "name": "t182",
+          "method": "GET",
+          "path": "/t182"
+        },
+        {
+          "name": "t183",
+          "method": "GET",
+          "path": "/t183"
+        },
+        {
+          "name": "t184",
+          "method": "GET",
+          "path": "/t184"
+        },
+        {
+          "name": "t185",
+          "method": "GET",
+          "path": "/t185"
+        },
+        {
+          "name": "t186",
+          "method": "GET",
+          "path": "/t186"
+        },
+        {
+          "name": "t187",
+          "method": "GET",
+          "path": "/t187"
+        },
+        {
+          "name": "t188",
+          "method": "GET",
+          "path": "/t188"
+        },
+        {
+          "name": "t189",
+          "method": "GET",
+          "path": "/t189"
+        },
+        {
+          "name": "t190",
+          "method": "GET",
+          "path": "/t190"
+        },
+        {
+          "name": "t191",
+          "method": "GET",
+          "path": "/t191"
+        },
+        {
+          "name": "t192",
+          "method": "GET",
+          "path": "/t192"
+        },
+        {
+          "name": "t193",
+          "method": "GET",
+          "path": "/t193"
+        },
+        {
+          "name": "t194",
+          "method": "GET",
+          "path": "/t194"
+        },
+        {
+          "name": "t195",
+          "method": "GET",
+          "path": "/t195"
+        },
+        {
+          "name": "t196",
+          "method": "GET",
+          "path": "/t196"
+        },
+        {
+          "name": "t197",
+          "method": "GET",
+          "path": "/t197"
+        },
+        {
+          "name": "t198",
+          "method": "GET",
+          "path": "/t198"
+        },
+        {
+          "name": "t199",
+          "method": "GET",
+          "path": "/t199"
+        },
+        {
+          "name": "t200",
+          "method": "GET",
+          "path": "/t200"
+        }
+      ],
+      "error": "at most 200"
+    },
+    {
+      "name": "two tools with a build",
+      "definitions": [
+        {
+          "name": "a",
+          "method": "GET",
+          "path": "/a"
+        },
+        {
+          "name": "b",
+          "method": "POST",
+          "path": "/b"
+        }
+      ],
+      "build": "build-123",
+      "expected": {
+        "version": 1,
+        "source": {
+          "build": "build-123"
+        },
+        "tools": [
+          {
+            "name": "a",
+            "method": "GET",
+            "path": "/a",
+            "input": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          {
+            "name": "b",
+            "method": "POST",
+            "path": "/b",
+            "input": {
+              "type": "object",
+              "properties": {}
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
